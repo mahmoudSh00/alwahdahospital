@@ -1,0 +1,210 @@
+/* ملف CSS خاص بالطباعة */
+
+@media print {
+    /* إخفاء العناصر غير المطلوبة في الطباعة */
+    .no-print,
+    .navbar,
+    .sidebar,
+    button,
+    .btn,
+    .modal,
+    .alert {
+        display: none !important;
+    }
+    
+    /* إعدادات الصفحة */
+    @page {
+        margin: 1cm;
+        size: A4;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 12pt;
+        line-height: 1.4;
+    }
+    
+    /* بطاقة المريض للطباعة */
+    .patient-card-print {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+        border: 2px solid #000;
+        padding: 20px;
+        page-break-inside: avoid;
+    }
+    
+    .patient-card-print .header {
+        text-align: center;
+        border-bottom: 1px solid #000;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .patient-card-print .header h2 {
+        font-size: 18pt;
+        font-weight: bold;
+        margin: 0;
+    }
+    
+    .patient-card-print .header p {
+        font-size: 12pt;
+        margin: 5px 0;
+    }
+    
+    .patient-card-print .info {
+        margin: 10px 0;
+    }
+    
+    .patient-card-print .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin: 8px 0;
+        border-bottom: 1px dotted #ccc;
+        padding-bottom: 5px;
+    }
+    
+    .patient-card-print .label {
+        font-weight: bold;
+        width: 40%;
+    }
+    
+    .patient-card-print .value {
+        width: 60%;
+        text-align: right;
+    }
+    
+    .patient-card-print .qr-code {
+        text-align: center;
+        margin: 15px 0;
+    }
+    
+    .patient-card-print .qr-placeholder {
+        border: 1px solid #000;
+        width: 80px;
+        height: 80px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10pt;
+    }
+    
+    .patient-card-print .footer {
+        text-align: center;
+        font-size: 10pt;
+        margin-top: 15px;
+        border-top: 1px solid #000;
+        padding-top: 10px;
+    }
+    
+    /* تقارير الطباعة */
+    .report-print {
+        width: 100%;
+    }
+    
+    .report-print .report-header {
+        text-align: center;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+    }
+    
+    .report-print .report-title {
+        font-size: 16pt;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .report-print .report-date {
+        font-size: 12pt;
+        color: #666;
+    }
+    
+    .report-print table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+    }
+    
+    .report-print th,
+    .report-print td {
+        border: 1px solid #000;
+        padding: 8px;
+        text-align: right;
+    }
+    
+    .report-print th {
+        background-color: #f0f0f0;
+        font-weight: bold;
+    }
+    
+    .report-print .summary-box {
+        border: 2px solid #000;
+        padding: 15px;
+        margin: 20px 0;
+        background-color: #f9f9f9;
+    }
+    
+    .report-print .summary-title {
+        font-size: 14pt;
+        font-weight: bold;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    
+    .report-print .summary-item {
+        display: flex;
+        justify-content: space-between;
+        margin: 5px 0;
+        padding: 5px 0;
+        border-bottom: 1px dotted #ccc;
+    }
+    
+    /* فاصل الصفحات */
+    .page-break {
+        page-break-before: always;
+    }
+    
+    /* تحسينات إضافية للطباعة */
+    h1, h2, h3, h4, h5, h6 {
+        page-break-after: avoid;
+    }
+    
+    .card {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+    }
+    
+    .table {
+        border: 1px solid #000 !important;
+    }
+    
+    .table th,
+    .table td {
+        border: 1px solid #000 !important;
+    }
+    
+    /* إخفاء الخلفيات الملونة */
+    * {
+        background: white !important;
+        color: black !important;
+    }
+    
+    /* الاحتفاظ ببعض الألوان المهمة */
+    .text-primary { color: #0066cc !important; }
+    .text-success { color: #006600 !important; }
+    .text-danger { color: #cc0000 !important; }
+    .text-warning { color: #cc6600 !important; }
+    
+    /* تحسين الخطوط للطباعة */
+    body, * {
+        font-family: "Times New Roman", serif !important;
+    }
+    
+    .arabic-text {
+        font-family: "Traditional Arabic", "Arial Unicode MS", serif !important;
+    }
+}

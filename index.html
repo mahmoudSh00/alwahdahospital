@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستشفى الوحدة درنة - العيادات المجمعه محمود الهريش  </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- شاشة تسجيل الدخول -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-card">
+            <div class="hospital-logo">
+                <i class="fas fa-hospital-alt"></i>
+                <h2>مستشفى الوحدة الهريش</h2>
+                <p>نظام إدارة المستشفى </p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        <input type="text" id="username" class="form-control" placeholder="اسم المستخدم" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" id="password" class="form-control" placeholder="كلمة المرور" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </button>
+            </form>
+            
+            <div class="developer-info">
+                <p>تطوير: محمود - 0920719250</p>
+            </div>
+        </div>
+        
+        <!-- الساعة التناظرية -->
+        <div class="analog-clock">
+            <div class="clock-face">
+                <div class="hour-hand"></div>
+                <div class="minute-hand"></div>
+                <div class="second-hand"></div>
+                <div class="center-dot"></div>
+                <div class="hour-markers">
+                    <div class="marker" style="transform: rotate(0deg)"></div>
+                    <div class="marker" style="transform: rotate(30deg)"></div>
+                    <div class="marker" style="transform: rotate(60deg)"></div>
+                    <div class="marker" style="transform: rotate(90deg)"></div>
+                    <div class="marker" style="transform: rotate(120deg)"></div>
+                    <div class="marker" style="transform: rotate(150deg)"></div>
+                    <div class="marker" style="transform: rotate(180deg)"></div>
+                    <div class="marker" style="transform: rotate(210deg)"></div>
+                    <div class="marker" style="transform: rotate(240deg)"></div>
+                    <div class="marker" style="transform: rotate(270deg)"></div>
+                    <div class="marker" style="transform: rotate(300deg)"></div>
+                    <div class="marker" style="transform: rotate(330deg)"></div>
+                </div>
+            </div>
+            <div class="digital-time"></div>
+            <div class="current-date"></div>
+        </div>
+    </div>
+
+    <!-- الواجهة الرئيسية -->
+    <div id="mainApp" class="main-app d-none">
+        <!-- شريط التنقل العلوي -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-hospital-alt"></i>
+                    مستشفى الوحدة درنة
+                </a>
+                
+                <div class="navbar-nav ms-auto">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="currentUser">amod</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user-cog"></i> الإعدادات</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="nav-item">
+                        <span class="nav-link">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span id="headerDate"></span>
+                        </span>
+                    </div>
+                    
+                    <div class="nav-item">
+                        <span class="nav-link">
+                            <i class="fas fa-clock"></i>
+                            <span id="headerTime"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- الشريط الجانبي -->
+                <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+                    <div class="position-sticky pt-3">
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#" onclick="showSection('dashboard')">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    لوحة التحكم
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('patients')">
+                                    <i class="fas fa-user-injured"></i>
+                                    إدارة المرضى
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('queue')">
+                                    <i class="fas fa-list-ol"></i>
+                                    نظام الطوابير
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('departments')">
+                                    <i class="fas fa-building"></i>
+                                    الأقسام
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('laboratory')">
+                                    <i class="fas fa-flask"></i>
+                                    المختبر
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('pharmacy')">
+                                    <i class="fas fa-pills"></i>
+                                    الصيدلية
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('reports')">
+                                    <i class="fas fa-chart-bar"></i>
+                                    التقارير والإحصائيات
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('statistics')">
+                                    <i class="fas fa-chart-pie"></i>
+                                    إحصائيات العمر والسكن
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('network')">
+                                    <i class="fas fa-network-wired"></i>
+                                    مراقب الشبكة
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('users')">
+                                    <i class="fas fa-users-cog"></i>
+                                    إدارة المستخدمين
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('settings')">
+                                    <i class="fas fa-cogs"></i>
+                                    الإعدادات
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <!-- المحتوى الرئيسي -->
+                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                    <!-- لوحة التحكم -->
+                    <div id="dashboard" class="content-section">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">لوحة التحكم</h1>
+                        </div>
+                        
+                        <!-- البطاقات الإحصائية -->
+                        <div class="row mb-4">
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card border-left-primary shadow h-100 py-2 stat-card">
+                                    <div class="card-body">
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                                    المرضى اليوم</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800" id="todayPatients">24</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-user-injured fa-2x text-gray-300"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card border-left-success shadow h-100 py-2 stat-card">
+                                    <div class="card-body">
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                                    في الطابور</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800" id="queueCount">8</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-list-ol fa-2x text-gray-300"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card border-left-info shadow h-100 py-2 stat-card">
+                                    <div class="card-body">
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                                    الأقسام النشطة</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800" id="activeDepartments">12</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-building fa-2x text-gray-300"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card border-left-warning shadow h-100 py-2 stat-card">
+                                    <div class="card-body">
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                                    المستخدمين المتصلين</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800" id="onlineUsers">5</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-users fa-2x text-gray-300"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- الرسوم البيانية -->
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header py-3">
+                                        <h6 class="m-0 font-weight-bold text-primary">إحصائيات المرضى الشهرية</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="monthlyChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-6">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header py-3">
+                                        <h6 class="m-0 font-weight-bold text-primary">توزيع الأقسام</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="departmentChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- إدارة المرضى -->
+                    <div id="patients" class="content-section d-none">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">إدارة المرضى</h1>
+                            <button class="btn btn-primary" onclick="showAddPatientModal()">
+                                <i class="fas fa-plus"></i>
+                                إضافة مريض جديد
+                            </button>
+                        </div>
+                        
+                        <!-- البحث والفلترة -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="البحث عن مريض..." id="patientSearch">
+                                    <button class="btn btn-outline-secondary" type="button">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="departmentFilter">
+                                    <option value="">جميع الأقسام</option>
+                                    <option value="emergency">الطوارئ</option>
+                                    <option value="internal">الباطنة</option>
+                                    <option value="surgery">الجراحة</option>
+                                    <option value="pediatrics">الأطفال</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="statusFilter">
+                                    <option value="">جميع الحالات</option>
+                                    <option value="waiting">في الانتظار</option>
+                                    <option value="examining">قيد الفحص</option>
+                                    <option value="completed">مكتمل</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- جدول المرضى -->
+                        <div class="card shadow">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="patientsTable">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>رقم المريض</th>
+                                                <th>الاسم</th>
+                                                <th>العمر</th>
+                                                <th>الجنس</th>
+                                                <th>القسم</th>
+                                                <th>الحالة</th>
+                                                <th>تاريخ التسجيل</th>
+                                                <th>الإجراءات</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="patientsTableBody">
+                                            <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- نظام الطوابير -->
+                    <div id="queue" class="content-section d-none">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">نظام الطوابير</h1>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="card shadow">
+                                    <div class="card-header">
+                                        <h5>الطابور الحالي</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="queueList" class="queue-list">
+                                            <!-- سيتم ملء قائمة الطابور بواسطة JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4">
+                                <div class="card shadow">
+                                    <div class="card-header">
+                                        <h5>إدارة الطابور</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <button class="btn btn-success btn-lg w-100 mb-3" onclick="callNextPatient()">
+                                            <i class="fas fa-arrow-right"></i>
+                                            استدعاء المريض التالي
+                                        </button>
+                                        
+                                        <div class="current-patient-info">
+                                            <h6>المريض الحالي:</h6>
+                                            <div id="currentPatientInfo" class="alert alert-info">
+                                                لا يوجد مريض حالياً
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="queue-stats">
+                                            <div class="stat-item">
+                                                <span class="label">في الانتظار:</span>
+                                                <span class="value" id="waitingCount">8</span>
+                                            </div>
+                                            <div class="stat-item">
+                                                <span class="label">متوسط وقت الانتظار:</span>
+                                                <span class="value" id="avgWaitTime">15 دقيقة</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الأقسام -->
+                    <div id="departments" class="content-section d-none">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">إدارة الأقسام</h1>
+                            <button class="btn btn-primary" onclick="showAddDepartmentModal()">
+                                <i class="fas fa-plus"></i>
+                                إضافة قسم جديد
+                            </button>
+                        </div>
+                        
+                        <div class="row" id="departmentsGrid">
+                            <!-- سيتم ملء الأقسام بواسطة JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- التقارير والإحصائيات -->
+                    <div id="reports" class="content-section d-none">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">التقارير والإحصائيات</h1>
+                        </div>
+                        
+                        <!-- فلاتر التقارير -->
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <label class="form-label">نوع التقرير</label>
+                                <select class="form-select" id="reportType">
+                                    <option value="daily">يومي</option>
+                                    <option value="weekly">أسبوعي</option>
+                                    <option value="monthly">شهري</option>
+                                    <option value="yearly">سنوي</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">من تاريخ</label>
+                                <input type="date" class="form-control" id="fromDate">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">إلى تاريخ</label>
+                                <input type="date" class="form-control" id="toDate">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">&nbsp;</label>
+                                <button class="btn btn-primary d-block" onclick="generateReport()">
+                                    <i class="fas fa-chart-line"></i>
+                                    إنشاء التقرير
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- الرسوم البيانية للتقارير -->
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="card shadow">
+                                    <div class="card-header">
+                                        <h5>الإحصائيات التفصيلية</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="detailedChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4">
+                                <div class="card shadow">
+                                    <div class="card-header">
+                                        <h5>ملخص الإحصائيات</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="reportSummary">
+                                            <!-- سيتم ملء الملخص بواسطة JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مراقب الشبكة -->
+                    <div id="network" class="content-section d-none">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">مراقب الشبكة</h1>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="card shadow">
+                                    <div class="card-header">
+                                        <h5>الأجهزة المتصلة</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="connectedDevices">
+                                            <!-- سيتم ملء الأجهزة المتصلة بواسطة JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-6">
+                                <div class="card shadow">
+                                    <div class="card-header">
+                                        <h5>حالة الشبكة</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="network-status">
+                                            <div class="status-item">
+                                                <span class="status-indicator online"></span>
+                                                <span>الخادم الرئيسي</span>
+                                            </div>
+                                            <div class="status-item">
+                                                <span class="status-indicator online"></span>
+                                                <span>قاعدة البيانات</span>
+                                            </div>
+                                            <div class="status-item">
+                                                <span class="status-indicator warning"></span>
+                                                <span>الطابعة الرئيسية</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- إدارة المستخدمين -->
+                    <div id="users" class="content-section d-none">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">إدارة المستخدمين</h1>
+                            <button class="btn btn-primary" onclick="showAddUserModal()">
+                                <i class="fas fa-user-plus"></i>
+                                إضافة مستخدم جديد
+                            </button>
+                        </div>
+                        
+                        <div class="card shadow">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>اسم المستخدم</th>
+                                                <th>الاسم الكامل</th>
+                                                <th>الصلاحية</th>
+                                                <th>آخر تسجيل دخول</th>
+                                                <th>الحالة</th>
+                                                <th>الإجراءات</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="usersTableBody">
+                                            <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- المختبر -->
+                    <div id="laboratory" class="content-section d-none">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">المختبر</h1>
+                            <button class="btn btn-primary" onclick="showAddTestModal()">
+                                <i class="fas fa-plus"></i>
+                                إضافة فحص جديد
+                            </button>
+                        </div>
+                        
+                        <!-- البحث والفلترة -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="البحث عن فحص أو مريض..." id="testSearch">
+                                    <button class="btn btn-outline-secondary" type="button">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="testTypeFilter">
+                                    <option value="">جميع الفحوصات</option>
+                                    <option value="blood">تحليل دم</option>
+                                    <option value="urine">تحليل بول</option>
+                                    <option value="covid">فحص كوفيد</option>
+                                    <option value="xray">أشعة سينية</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="testStatusFilter">
+                                    <option value="">جميع الحالات</option>
+                                    <option value="pending">قيد الانتظار</option>
+                                    <option value="processing">قيد التنفيذ</option>
+                                    <option value="completed">مكتمل</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- جدول الفحوصات -->
+                        <div class="card shadow">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="testsTable">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>رقم الفحص</th>
+                                                <th>اسم المريض</th>
+                                                <th>نوع الفحص</th>
+                                                <th>تاريخ الطلب</th>
+                                                <th>الحالة</th>
+                                                <th>النتيجة</th>
+                                                <th>الإجراءات</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="testsTableBody">
+                                            <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الصيدلية -->
+                    <div id="pharmacy" class="content-section d-none">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">الصيدلية</h1>
+                            <div>
+                                <button class="btn btn-success me-2" onclick="showAddMedicineModal()">
+                                    <i class="fas fa-capsules"></i>
+                                    إضافة دواء جديد
+                                </button>
+                                <button class="btn btn-primary" onclick="showDispenseMedicineModal()">
+                                    <i class="fas fa-prescription"></i>
+                                    صرف وصفة طبية
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- البحث والفلترة -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="البحث عن دواء..." id="medicineSearch">
+                                    <button class="btn btn-outline-secondary" type="button">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="medicineTypeFilter">
+                                    <option value="">جميع الأنواع</option>
+                                    <option value="tablet">أقراص</option>
+                                    <option value="syrup">شراب</option>
+                                    <option value="injection">حقن</option>
+                                    <option value="cream">كريم</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="medicineStockFilter">
+                                    <option value="">جميع المخزون</option>
+                                    <option value="available">متوفر</option>
+                                    <option value="low">منخفض</option>
+                                    <option value="out">نفذ</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- جدول الأدوية -->
+                        <div class="card shadow">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="medicinesTable">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>الكود</th>
+                                                <th>اسم الدواء</th>
+                                                <th>النوع</th>
+                                                <th>الكمية المتوفرة</th>
+                                                <th>تاريخ انتهاء الصلاحية</th>
+                                                <th>السعر</th>
+                                                <th>الإجراءات</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="medicinesTableBody">
+                                            <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- إحصائيات العمر والسكن -->
+                    <div id="statistics" class="content-section d-none">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">إحصائيات العمر والسكن</h1>
+                            <div>
+                                <span id="currentDate" class="me-3 text-muted"></span>
+                                <button class="btn btn-primary" onclick="refreshStatistics()">
+                                    <i class="fas fa-sync-alt"></i>
+                                    تحديث الإحصائيات
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <!-- إحصائيات العمر -->
+                            <div class="col-lg-6">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header py-3">
+                                        <h6 class="m-0 font-weight-bold text-primary">توزيع المرضى حسب الفئة العمرية</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="ageChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- إحصائيات السكن -->
+                            <div class="col-lg-6">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header py-3">
+                                        <h6 class="m-0 font-weight-bold text-primary">توزيع المرضى حسب منطقة السكن</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="locationChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <!-- تفاصيل إحصائية -->
+                            <div class="col-12">
+                                <div class="card shadow">
+                                    <div class="card-header py-3">
+                                        <h6 class="m-0 font-weight-bold text-primary">تفاصيل إحصائية</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered" id="statisticsTable">
+                                                <thead class="table-dark">
+                                                    <tr>
+                                                        <th>الفئة</th>
+                                                        <th>العدد</th>
+                                                        <th>النسبة المئوية</th>
+                                                        <th>ملاحظات</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="statisticsTableBody">
+                                                    <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الإعدادات -->
+                    <div id="settings" class="content-section d-none">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">إعدادات النظام</h1>
+                            <div>
+                                <span id="currentDateSettings" class="me-3 text-muted"></span>
+                                <button class="btn btn-success" onclick="saveSettings()">
+                                    <i class="fas fa-save"></i>
+                                    حفظ الإعدادات
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <!-- إعدادات المظهر -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card shadow h-100">
+                                    <div class="card-header py-3">
+                                        <h6 class="m-0 font-weight-bold text-primary">إعدادات المظهر</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">نمط النظام</label>
+                                            <select class="form-select" id="themeSelector" onchange="changeTheme(this.value)">
+                                                <option value="light">فاتح</option>
+                                                <option value="dark">داكن</option>
+                                                <option value="blue">أزرق</option>
+                                                <option value="green">أخضر</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">حجم الخط</label>
+                                            <select class="form-select" id="fontSizeSelector" onchange="changeFontSize(this.value)">
+                                                <option value="small">صغير</option>
+                                                <option value="medium" selected>متوسط</option>
+                                                <option value="large">كبير</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">تنسيق التاريخ</label>
+                                            <select class="form-select" id="dateFormatSelector" onchange="changeDateFormat(this.value)">
+                                                <option value="hijri">هجري</option>
+                                                <option value="gregorian">ميلادي</option>
+                                                <option value="both">هجري وميلادي</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="animationsToggle" checked>
+                                            <label class="form-check-label" for="animationsToggle">تفعيل التأثيرات الحركية</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- إعدادات النظام -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card shadow h-100">
+                                    <div class="card-header py-3">
+                                        <h6 class="m-0 font-weight-bold text-primary">إعدادات النظام</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">عدد العناصر في الصفحة</label>
+                                            <select class="form-select" id="itemsPerPageSelector">
+                                                <option value="10">10</option>
+                                                <option value="20" selected>20</option>
+                                                <option value="50">50</option>
+                                                <option value="100">100</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">فترة تحديث البيانات (بالثواني)</label>
+                                            <input type="number" class="form-control" id="refreshIntervalInput" value="60" min="10" max="300">
+                                        </div>
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="autoRefreshToggle" checked>
+                                            <label class="form-check-label" for="autoRefreshToggle">تحديث تلقائي للبيانات</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="notificationsToggle" checked>
+                                            <label class="form-check-label" for="notificationsToggle">تفعيل الإشعارات</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- إدارة البيانات -->
+                            <div class="col-md-12 mb-4">
+                                <div class="card shadow">
+                                    <div class="card-header py-3">
+                                        <h6 class="m-0 font-weight-bold text-primary">إدارة البيانات</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="alert alert-warning">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            تحذير: العمليات التالية لا يمكن التراجع عنها. يرجى أخذ نسخة احتياطية قبل المتابعة.
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="card border-left-danger shadow h-100 py-2">
+                                                    <div class="card-body">
+                                                        <div class="row no-gutters align-items-center">
+                                                            <div class="col mr-2">
+                                                                <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                                                    حذف بيانات المرضى
+                                                                </div>
+                                                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                                    عدد المرضى: <span id="patientCountBadge" class="badge bg-danger">0</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-auto">
+                                                                <button class="btn btn-danger" onclick="confirmBulkDeletePatients()">
+                                                                    <i class="fas fa-trash"></i>
+                                                                    حذف جميع المرضى
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6 mb-3">
+                                                <div class="card border-left-warning shadow h-100 py-2">
+                                                    <div class="card-body">
+                                                        <div class="row no-gutters align-items-center">
+                                                            <div class="col mr-2">
+                                                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                                                    إعادة تعيين الطابور
+                                                                </div>
+                                                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                                    عدد العناصر في الطابور: <span id="queueCountBadge" class="badge bg-warning">0</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-auto">
+                                                                <button class="btn btn-warning" onclick="confirmResetQueue()">
+                                                                    <i class="fas fa-redo"></i>
+                                                                    إعادة تعيين الطابور
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6 mb-3">
+                                                <div class="card border-left-info shadow h-100 py-2">
+                                                    <div class="card-body">
+                                                        <div class="row no-gutters align-items-center">
+                                                            <div class="col mr-2">
+                                                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                                                    نسخ احتياطي
+                                                                </div>
+                                                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                                    حفظ بيانات النظام
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-auto">
+                                                                <button class="btn btn-info" onclick="backupSystemData()">
+                                                                    <i class="fas fa-download"></i>
+                                                                    تنزيل نسخة احتياطية
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6 mb-3">
+                                                <div class="card border-left-success shadow h-100 py-2">
+                                                    <div class="card-body">
+                                                        <div class="row no-gutters align-items-center">
+                                                            <div class="col mr-2">
+                                                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                                                    استعادة النسخة الاحتياطية
+                                                                </div>
+                                                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                                    استعادة بيانات النظام
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-auto">
+                                                                <button class="btn btn-success" onclick="showRestoreDataModal()">
+                                                                    <i class="fas fa-upload"></i>
+                                                                    استعادة البيانات
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal إضافة مريض جديد -->
+    <div class="modal fade" id="addPatientModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">إضافة مريض جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addPatientForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">الاسم الكامل</label>
+                                    <input type="text" class="form-control" name="fullName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label class="form-label">العمر</label>
+                                    <input type="number" class="form-control" name="age" required>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label class="form-label">الجنس</label>
+                                    <select class="form-select" name="gender" required>
+                                        <option value="">اختر...</option>
+                                        <option value="male">ذكر</option>
+                                        <option value="female">أنثى</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">رقم الهاتف</label>
+                                    <input type="tel" class="form-control" name="phone">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">القسم</label>
+                                    <select class="form-select" name="department" required>
+                                        <option value="">اختر القسم...</option>
+                                        <option value="emergency">الطوارئ</option>
+                                        <option value="internal">الباطنة</option>
+                                        <option value="surgery">الجراحة</option>
+                                        <option value="pediatrics">الأطفال</option>
+                                        <option value="cardiology">القلب</option>
+                                        <option value="orthopedics">العظام</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">العنوان</label>
+                            <textarea class="form-control" name="address" rows="2"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">ملاحظات</label>
+                            <textarea class="form-control" name="notes" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="addPatient()">
+                        <i class="fas fa-save"></i>
+                        حفظ وطباعة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal إضافة مستخدم جديد -->
+    <div class="modal fade" id="addUserModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">إضافة مستخدم جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addUserForm">
+                        <div class="mb-3">
+                            <label class="form-label">اسم المستخدم</label>
+                            <input type="text" class="form-control" name="username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">الاسم الكامل</label>
+                            <input type="text" class="form-control" name="fullName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">كلمة المرور</label>
+                            <input type="password" class="form-control" name="password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">الصلاحية</label>
+                            <select class="form-select" name="role" required>
+                                <option value="">اختر الصلاحية...</option>
+                                <option value="مدير النظام">مدير النظام</option>
+                                <option value="طبيب">طبيب</option>
+                                <option value="ممرضة">ممرضة</option>
+                                <option value="استقبال">استقبال</option>
+                                <option value="مدير">مدير</option>
+                                <option value="مختبر">مختبر</option>
+                                <option value="صيدلية">صيدلية</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="addUser()">
+                        <i class="fas fa-save"></i>
+                        حفظ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal إضافة فحص جديد -->
+    <div class="modal fade" id="addTestModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">إضافة فحص جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addTestForm">
+                        <div class="mb-3">
+                            <label class="form-label">المريض</label>
+                            <select class="form-select" name="patientId" required>
+                                <option value="">اختر المريض...</option>
+                                <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">نوع الفحص</label>
+                            <select class="form-select" name="testType" required>
+                                <option value="">اختر نوع الفحص...</option>
+                                <option value="blood">تحليل دم</option>
+                                <option value="urine">تحليل بول</option>
+                                <option value="covid">فحص كوفيد</option>
+                                <option value="xray">أشعة سينية</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">ملاحظات</label>
+                            <textarea class="form-control" name="notes" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">الأولوية</label>
+                            <select class="form-select" name="priority">
+                                <option value="normal">عادية</option>
+                                <option value="urgent">عاجلة</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="addTest()">
+                        <i class="fas fa-save"></i>
+                        حفظ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal إضافة دواء جديد -->
+    <div class="modal fade" id="addMedicineModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">إضافة دواء جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addMedicineForm">
+                        <div class="mb-3">
+                            <label class="form-label">اسم الدواء</label>
+                            <input type="text" class="form-control" name="medicineName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">النوع</label>
+                            <select class="form-select" name="medicineType" required>
+                                <option value="">اختر النوع...</option>
+                                <option value="tablet">أقراص</option>
+                                <option value="syrup">شراب</option>
+                                <option value="injection">حقن</option>
+                                <option value="cream">كريم</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">الكمية</label>
+                                    <input type="number" class="form-control" name="quantity" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">السعر</label>
+                                    <input type="number" class="form-control" name="price" step="0.01" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">تاريخ انتهاء الصلاحية</label>
+                            <input type="date" class="form-control" name="expiryDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">ملاحظات</label>
+                            <textarea class="form-control" name="notes" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="addMedicine()">
+                        <i class="fas fa-save"></i>
+                        حفظ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal صرف وصفة طبية -->
+    <div class="modal fade" id="dispenseMedicineModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">صرف وصفة طبية</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="dispenseMedicineForm">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">المريض</label>
+                                <select class="form-select" name="patientId" required>
+                                    <option value="">اختر المريض...</option>
+                                    <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">الطبيب</label>
+                                <select class="form-select" name="doctorId">
+                                    <option value="">اختر الطبيب...</option>
+                                    <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">الأدوية</label>
+                            <div id="medicinesList">
+                                <div class="medicine-item row mb-2">
+                                    <div class="col-md-5">
+                                        <select class="form-select" name="medicines[]" required>
+                                            <option value="">اختر الدواء...</option>
+                                            <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="number" class="form-control" name="quantities[]" placeholder="الكمية" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control" name="instructions[]" placeholder="التعليمات">
+                                    </div>
+                                    <div class="col-md-1">
+                                        <button type="button" class="btn btn-danger" onclick="removeMedicineItem(this)">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-success mt-2" onclick="addMedicineItem()">
+                                <i class="fas fa-plus"></i>
+                                إضافة دواء آخر
+                            </button>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">ملاحظات</label>
+                            <textarea class="form-control" name="notes" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="dispenseMedicine()">
+                        <i class="fas fa-prescription"></i>
+                        صرف الوصفة وطباعة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal استعادة البيانات -->
+    <div class="modal fade" id="restoreDataModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">استعادة البيانات</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        تحذير: سيتم استبدال جميع البيانات الحالية بالبيانات المستعادة.
+                    </div>
+                    <form id="restoreDataForm">
+                        <div class="mb-3">
+                            <label class="form-label">ملف النسخة الاحتياطية</label>
+                            <input type="file" class="form-control" id="backupFileInput" accept=".json">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-success" onclick="restoreSystemData()">
+                        <i class="fas fa-upload"></i>
+                        استعادة البيانات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal تأكيد حذف المرضى -->
+    <div class="modal fade" id="confirmBulkDeleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">تأكيد حذف جميع المرضى</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle fa-2x float-start me-2"></i>
+                        <p>أنت على وشك حذف جميع بيانات المرضى من النظام.</p>
+                        <p>هذه العملية لا يمكن التراجع عنها.</p>
+                        <p>هل أنت متأكد من المتابعة؟</p>
+                    </div>
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" id="confirmDeleteCheckbox">
+                        <label class="form-check-label" for="confirmDeleteCheckbox">
+                            نعم، أنا متأكد من حذف جميع بيانات المرضى
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-danger" id="bulkDeleteButton" disabled onclick="bulkDeletePatients()">
+                        <i class="fas fa-trash"></i>
+                        حذف جميع المرضى
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
